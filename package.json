@@ -1,0 +1,125 @@
+{
+  "name": "react-native-health-connect-exercise",
+  "version": "0.1.0",
+  "description": "React Native TurboModule for reading Android Health Connect exercise data",
+  "main": "./lib/module/index.js",
+  "types": "./lib/typescript/src/index.d.ts",
+  "exports": {
+    ".": {
+      "react-native-health-connect-exercise-source": "./src/index.tsx",
+      "types": "./lib/typescript/src/index.d.ts",
+      "default": "./lib/module/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src",
+    "lib",
+    "android",
+    "README.md",
+    "LICENSE",
+    "!android/build",
+    "!android/generated",
+    "!android/.gradle",
+    "!android/local.properties",
+    "!**/__tests__",
+    "!**/__fixtures__",
+    "!**/__mocks__",
+    "!**/.*"
+  ],
+  "scripts": {
+    "example": "npm --workspace react-native-health-connect-exercise-example run",
+    "clean": "del-cli android/build android/generated example/android/build example/android/app/build lib",
+    "build": "bob build",
+    "prepare": "bob build",
+    "prepack": "bob build",
+    "typecheck": "tsc",
+    "lint": "eslint \"**/*.{js,ts,tsx,mjs}\"",
+    "codegen": "node node_modules/react-native/scripts/generate-codegen-artifacts.js --path . --outputPath ./android/generated --targetPlatform android"
+  },
+  "keywords": [
+    "react-native",
+    "android",
+    "health-connect",
+    "health",
+    "exercise",
+    "turbomodule"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/oujielong/reactNative_ai_hand_component.git"
+  },
+  "author": "oujielong <2352127217@qq.com> (https://github.com/oujielong)",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/oujielong/reactNative_ai_hand_component/issues"
+  },
+  "homepage": "https://github.com/oujielong/reactNative_ai_hand_component#readme",
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "@react-native/babel-preset": "0.76.9",
+    "@react-native/eslint-config": "0.76.9",
+    "@types/react": "^18.2.6",
+    "@typescript-eslint/eslint-plugin": "^7.1.1",
+    "@typescript-eslint/parser": "^7.1.1",
+    "del-cli": "^8.0.1",
+    "eslint": "8.57.1",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-ft-flow": "^2.0.1",
+    "eslint-plugin-jest": "^27.9.0",
+    "eslint-plugin-prettier": "^5.5.7",
+    "eslint-plugin-react-hooks": "^4.6.0",
+    "eslint-plugin-react-native": "^4.0.0",
+    "prettier": "^3.9.10",
+    "react": "18.3.1",
+    "react-native": "0.76.9",
+    "react-native-builder-bob": "0.40.7",
+    "typescript": "^5.6.3"
+  },
+  "peerDependencies": {
+    "react": "*",
+    "react-native": ">=0.76"
+  },
+  "workspaces": [
+    "example"
+  ],
+  "react-native-builder-bob": {
+    "source": "src",
+    "output": "lib",
+    "targets": [
+      [
+        "module",
+        {
+          "esm": true
+        }
+      ],
+      [
+        "typescript",
+        {
+          "project": "tsconfig.build.json"
+        }
+      ]
+    ]
+  },
+  "codegenConfig": {
+    "name": "HealthConnectExerciseSpec",
+    "type": "modules",
+    "jsSrcsDir": "src",
+    "android": {
+      "javaPackageName": "com.healthconnectexercise"
+    }
+  },
+  "prettier": {
+    "quoteProps": "consistent",
+    "singleQuote": true,
+    "tabWidth": 2,
+    "trailingComma": "es5",
+    "useTabs": false
+  }
+}
