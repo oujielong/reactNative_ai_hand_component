@@ -1,0 +1,1 @@
+# reactNative_ai_hand_component
