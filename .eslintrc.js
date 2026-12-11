@@ -1,0 +1,16 @@
+module.exports = {
+  root: true,
+  extends: ['@react-native', 'prettier'],
+  plugins: ['prettier'],
+  rules: {
+    'react/react-in-jsx-scope': 'off',
+    'prettier/prettier': 'error',
+  },
+  ignorePatterns: [
+    'node_modules/',
+    'lib/',
+    'android/generated/',
+    'example/android/',
+    'example/dist/',
+  ],
+};
